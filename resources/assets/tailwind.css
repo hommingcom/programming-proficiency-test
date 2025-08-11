@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+/* Light corporate look defaults */
+@layer base {
+  html, body, #app {
+    height: 100%;
+    background-color: #f8fafc; /* slate-50 */
+  }
+}
+
+

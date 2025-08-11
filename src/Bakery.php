@@ -14,10 +14,27 @@ class Bakery
      */
     public static function calculateOutput(array $recipe, array $ingredients): int
     {
-        $numberOfCakes = 0;
+        $maxCakesPossible = PHP_INT_MAX;
 
-        // Complete the function
+        foreach ($recipe as $ingredientName => $requiredAmount) {
+            if (!array_key_exists($ingredientName, $ingredients)) {
+                return 0;
+            }
 
-        return $numberOfCakes;
+            if ($requiredAmount <= 0) {
+                return 0;
+            }
+
+            $availableAmount = $ingredients[$ingredientName];
+            $possibleWithThisIngredient = intdiv((int)$availableAmount, (int)$requiredAmount);
+            if ($possibleWithThisIngredient < $maxCakesPossible) {
+                $maxCakesPossible = $possibleWithThisIngredient;
+                if ($maxCakesPossible === 0) {
+                    return 0;
+                }
+            }
+        }
+
+        return $maxCakesPossible === PHP_INT_MAX ? 0 : $maxCakesPossible;
     }
 }
