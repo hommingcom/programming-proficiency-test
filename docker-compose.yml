@@ -1,14 +1,20 @@
 version: '3.7'
-services:
 
-  # PHP & NodeJS Service
+services:
   app:
     build:
       context: .
     tty: true
-    restart: unless-stopped
     working_dir: /programming-proficiency-test
     volumes:
-      - ${PWD}:/programming-proficiency-test
+      - .:/programming-proficiency-test
+      # Evita que la carpeta node_modules local sobreescriba la del contenedor
+      - /programming-proficiency-test/node_modules
     ports:
-      - '8080:8080'
+      - "8080:8080"
+    restart: unless-stopped
+    command: >
+      sh -c "
+        npm install &&
+        npm run serve -- --host 0.0.0.0
+      "
